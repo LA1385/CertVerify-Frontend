@@ -1,10 +1,9 @@
-import RegisterForm from "@/app/features/auth/RegisterForm";
+import RegisterForm from "@/features/auth/RegisterForm";
 
-
-export default function Register(){
-    return (
-        <div>
-            <RegisterForm/>
-        </div>
-    )
+export default function Register() {
+  return (
+    <div>
+      <RegisterForm />
+    </div>
+  );
 }

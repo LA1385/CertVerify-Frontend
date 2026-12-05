@@ -1,9 +1,9 @@
-import LoginForm from "@/app/features/auth/LoginForm";
+import LoginForm from "@/features/auth/LoginForm";
 
-export default function Login(){
-    return (
-        <div>
-            <LoginForm/>
-        </div>
-    )
+export default function Login() {
+  return (
+    <div>
+      <LoginForm />
+    </div>
+  );
 }
