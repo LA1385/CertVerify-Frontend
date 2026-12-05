@@ -1,10 +1,12 @@
 import Image from "next/image";
+import Providers from "@/app/providers";
 
 type authLayoutProps = {
     children: React.ReactNode,
     bottomLink: React.ReactNode
 }
 
+// Gives both auth forms access to the same query client.
 export default function AuthLayout({children}: authLayoutProps){
     const date = new Date();
 
@@ -25,7 +27,7 @@ export default function AuthLayout({children}: authLayoutProps){
 
             {/* Auth Card */}
             <div className="mx-auto w-full max-w-lg border border-outline-variant bg-surface-container-lowest px-6 py-8 shadow-sm sm:px-10 sm:py-10">
-                {children}
+                <Providers>{children}</Providers>
             </div>
             
             {/* Bottom of Card */}
