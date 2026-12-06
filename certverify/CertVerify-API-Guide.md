@@ -12,7 +12,7 @@ This guide follows the backend's documented frontend flows. Required fields, err
 
 | Method and path | Auth | What it does and what the frontend uses |
 | --- | --- | --- |
-| `POST /auth/register` | Public | Creates a Firebase account. The JSON example includes `email`, `password`, and `full_name`. The walkthrough calls login after registration. The registration response shape is unspecified. |
+| `POST /auth/register` | Public | Creates a Firebase account. The JSON example includes `email`, `password`, and `full_name`. The walkthrough calls login after registration. |
 | `POST /auth/login` | Public | Signs in with email and password. The response example contains `access_token`, `refresh_token`, `expires_in` (3600 seconds in the example), `token_type`, `uid`, `email`, and `display_name`. |
 | `POST /auth/refresh` | Public | Exchanges a refresh token for a new ID token. Confirm the JSON field names and whether the response rotates the refresh token. |
 | `POST /auth/forgot-password` | Public | Sends a password reset email. Confirm the JSON body and success response. |
