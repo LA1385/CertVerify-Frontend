@@ -3,7 +3,6 @@ import Providers from "@/app/providers";
 
 type authLayoutProps = {
     children: React.ReactNode,
-    bottomLink: React.ReactNode
 }
 
 // Gives both auth forms access to the same query client.
