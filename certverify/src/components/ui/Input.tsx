@@ -1,0 +1,25 @@
+type inputProps = {
+    label: string,
+    value: string,
+    placeholder: string,
+    type: 'text'| 'password' | 'email',
+    onChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
+    error?: string
+}
+
+export default function Input({label, value, placeholder, type, onChange, error}: inputProps){
+    return(
+        <div className="space-y-2">
+            <label className="block text-xs font-bold tracking-[0.08em] text-on-surface-variant">{label}</label>
+            <input
+                value={value}
+                placeholder={placeholder}
+                type={type}
+                onChange={onChange}
+                aria-invalid={Boolean(error)}
+                className={`h-14 w-full border bg-surface-container-lowest px-4 text-base text-primary outline-none transition-colors placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/15 ${error ? "border-error focus:border-error focus:ring-error/15" : "border-outline-variant"}`}
+            />
+            {error? <p className="text-xs text-error" role="alert">{error}</p>: null}
+        </div>
+    )
+}
