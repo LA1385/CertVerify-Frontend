@@ -1,7 +1,11 @@
 "use client";
 
 import { useCallback, useState, type ChangeEvent, type DragEvent } from "react";
+import { useRouter } from "next/navigation";
+import { useMutation } from "@tanstack/react-query";
 import { FileUp, X } from "lucide-react";
+import Button from "@/components/ui/Button";
+import { startScan } from "@/features/scan/services";
 import { useUploadStore, type CertType } from "./store";
 import { ACCEPTED_TYPES, validateCertificate } from "./validation";
 
@@ -29,7 +33,14 @@ function FilePreview({ file }: { file: File }) {
 }
 
 export default function CertificateUpload() {
+  const router = useRouter();
   const { certType, file, setCertType, setFile } = useUploadStore();
+  const scan = useMutation({
+    mutationFn: startScan,
+    gcTime: 0,
+    networkMode: "always",
+    retry: false,
+  });
   const [error, setError] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -41,6 +52,22 @@ export default function CertificateUpload() {
 
     setError(problem);
     setFile(problem ? null : files[0]);
+  }
+
+  // Queues the scan, then follows its progress on the scan page.
+  function handleScan() {
+    if (!file || !certType) return;
+
+    scan.mutate(
+      { file, certType },
+      {
+        onSuccess: (response) => {
+          // Clears the file so going back cannot spend a second credit.
+          setFile(null);
+          router.push(`/scan/${encodeURIComponent(response.task_id)}`);
+        },
+      },
+    );
   }
 
   function handleChange(event: ChangeEvent<HTMLInputElement>) {
@@ -145,10 +172,20 @@ export default function CertificateUpload() {
         </p>
       )}
 
-      {file && certType && (
-        <p className="text-sm font-semibold text-secondary" role="status">
-          Your {certType} certificate is ready to scan.
+      {file && !certType && (
+        <p className="text-sm text-on-surface-variant" role="status">
+          Choose WAEC or NECO to continue.
         </p>
+      )}
+
+      {file && certType && (
+        <Button
+          type="button"
+          label="SCAN CERTIFICATE"
+          onSelect={handleScan}
+          isDisabled={scan.isPending || scan.isSuccess}
+          error={scan.error?.message}
+        />
       )}
     </div>
   );
