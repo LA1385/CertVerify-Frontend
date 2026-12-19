@@ -54,7 +54,7 @@ export default function LoginForm() {
     }
   }
 
-  // Saves the session before sending the user to the dashboard.
+  // Saves the session and resumes a payment when requested.
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting.current) return;
@@ -73,7 +73,10 @@ export default function LoginForm() {
         onSuccess: (response) => {
           useAuthStore.getState().startSession(response);
           setPassword("");
-          router.replace("/dashboard");
+          const reference = new URLSearchParams(window.location.search).get("paymentReference");
+          router.replace(reference
+            ? `/payment-success?${new URLSearchParams({ reference })}`
+            : "/dashboard");
         },
       },
     );
@@ -87,7 +90,7 @@ export default function LoginForm() {
           AUTHORIZED ACCESS ONLY
         </p>
         {registrationHandoff && (
-          <p className="text-sm font-semibold text-primary" role="status">
+          <p className="text-sm font-semibold text-secondary" role="status">
             {registrationHandoff.message}
           </p>
         )}
